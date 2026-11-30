@@ -24,6 +24,7 @@ ingredients:
     - Icing sugar: 35g
     - Clementine zest: 1 clementine
     - Vanilla extract: 0.5 tsp
+blueskyUri: 'at://did:plc:oo4sqwem2prw2yebqexllrx3/app.bsky.feed.post/3n3jj3itixa2i'
 ---
 
 # Saffron & Clementine Almond Cake

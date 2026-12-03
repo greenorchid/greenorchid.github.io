@@ -29,7 +29,7 @@
 		"@tailwindcss/vite": "^4.2.4",
 		"@testing-library/jest-dom": "^8.0.0",
 		"@testing-library/svelte": "^5.3.1",
-		"@types/node": "^26.6.6",
+		"@types/node": "^26.6.11",
 		"ajv": "^8.18.0",
 		"ajv-formats": "^3.0.1",
 		"eslint": "^10.2.1",
@@ -54,7 +54,7 @@
 		"@bluesky-social/api": "^0.17.3",
 		"@bluesky-social/oauth-client-browser": "^0.3.33",
 		"highlight.js": "^11.11.1",
-		"marked": "^18.0.2",
+		"marked": "^18.3.0",
 		"marked-highlight": "^2.2.4",
 		"mermaid": "^12.3.0",
 		"tippy.js": "^6.3.7"

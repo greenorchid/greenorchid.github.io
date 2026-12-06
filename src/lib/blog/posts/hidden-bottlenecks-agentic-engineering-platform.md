@@ -13,7 +13,7 @@ Winter was introduced to us, in typical Irish fashion, by a confusing medley of 
 [Anthropic's reported growth in engineering throughput](https://medium.com/@anup.karanjkar08/anthropic-doubled-merged-prs-and-cut-its-revert-rate-40-while-humans-read-less-code-cc4d1e235c1d) gives a fair indication of what could be ahead for the wider industry. Still, individual engineering productivity and enterprise delivery capability are two very different things. I think there are a couple of old familiar ideas that explain why. The Theory of Constraints tells us that a system only moves as fast as its bottleneck. Speeding up other stages will not necessarily improve overall throughput. We need to understand what happens when we introduce an exponentially more productive consumer into an engineering ecosystem designed around human constraints.
 
 ![A single human at a desk in front of a queue of people, illustrating AI-generated pull requests waiting on human review capacity](/images/blog/hidden-bottlenecks/pr-review-meme.png)
-*AI: "I can open 100 PRs today." Review queue: "Lovely. Join the queue behind the tractor."*
+_AI: "I can open 100 PRs today." Review queue: "Lovely. Join the queue behind the tractor."_
 
 ## A New Consumer of the Engineering Platform
 
@@ -27,7 +27,7 @@ Golden paths need to be programmatically accessible, and our developer portals n
 
 ### Engineering for Non-Human Scale
 
-"Scheduled maintenance", a term resilient engineering platforms already strive to eliminate, points to our first scaling concern. Agents can operate continuously, concurrently, and across multiple repositories, and we need to adapt to this new 24/7 workforce. 
+"Scheduled maintenance", a term resilient engineering platforms already strive to eliminate, points to our first scaling concern. Agents can operate continuously, concurrently, and across multiple repositories, and we need to adapt to this new 24/7 workforce.
 
 [We've already looked at making agent executions secure](./governed-agents-in-the-sdlc). These workloads run inside a different trust boundary, often within ephemeral, isolated engineering environments, operating under their own identity with delegated authority and short-lived credentials. Beyond security, concurrency management, rate limiting, quotas, and backpressure all need attention. At best they require clear definition, and at worst they mean building new platform capabilities. Observability is no longer optional, or just a way to track platform usage. It becomes essential for capturing agent activity, decisions, and outcomes.
 
@@ -98,7 +98,7 @@ In regulated enterprises especially, it helps to keep the distinction between co
 Most Irish households have a bottom kitchen drawer stuffed with miscellaneous cables, plugs, half-used batteries, and odd bits that might come in useful someday. We know we own all of it, yet we rarely know exactly what is in there, what device a given cable belongs to, or whether any of it still works. Generating SBOMs without ever consuming or correlating them risks building the enterprise equivalent of that drawer.
 
 ![A kitchen drawer packed with tangled utensils, captioned as an enterprise SBOM drawer](/images/blog/hidden-bottlenecks/sbom-drawer.jpg)
-*"We have an SBOM for that." "Great. Is it what's actually running?"*
+_"We have an SBOM for that." "Great. Is it what's actually running?"_
 
 ### Moving beyond the "bottom drawer" compliance artefacts
 
@@ -132,7 +132,7 @@ Day to day, a lot of engineering work is starting to look less like typing out e
 
 That shift brings an uncomfortable tension with it. Supervising technical work effectively takes deep technical expertise, and historically we have built that expertise through years of hands-on implementation. As a senior people manager, I have a concern. If agents take over more of the routine coding, it raises an honest question about how junior engineers develop the instincts they will need to review and direct them later. There is a real risk of institutional knowledge eroding quietly over time unless we rethink engineering apprenticeships, mentoring, career progression, and how people maintain hands-on competency.
 
-Cognitive ergonomics has a name for this: the Ironies of Automation. The more we automate routine work, the fewer chances humans get to practise the very skills needed to step in when automation goes wrong. Human interventions become rarer, yet when they do happen, they are far more complex and consequential. That plays out directly across software engineering, incident response, and agent supervision. Although not said out loud, recent outages from [Black October](https://en.wikipedia.org/wiki/Black_October_(information_security)) seem to have had a longer recovery time than we have seen to date. Whatever else changes, one boundary has to stay firm: delegating implementation is not the same as delegating accountability.
+Cognitive ergonomics has a name for this: the Ironies of Automation. The more we automate routine work, the fewer chances humans get to practise the very skills needed to step in when automation goes wrong. Human interventions become rarer, yet when they do happen, they are far more complex and consequential. That plays out directly across software engineering, incident response, and agent supervision. Although not said out loud, recent outages from [Black October](<https://en.wikipedia.org/wiki/Black_October_(information_security)>) seem to have had a longer recovery time than we have seen to date. Whatever else changes, one boundary has to stay firm: delegating implementation is not the same as delegating accountability.
 
 ## Architecture and Governance: The Next Enterprise Bottleneck?
 
@@ -196,16 +196,16 @@ Software naturally drifts towards entropy. Systems grow harder to understand and
 
 Metrics like PR volume and lines of code were already shaky proxies for productivity, and agentic coding breaks them almost completely. Tracking raw AI adoption rates does not tell us much about business value either. We need to keep our focus on end-to-end engineering flow rather than isolated bursts of activity. DORA metrics remain useful, provided we read them alongside quality, reliability, security, economic outcomes, and constraints like human attention and specialist review capacity.
 
-| Existing emphasis | Emerging emphasis |
-| --- | --- |
-| PR volume | Valuable, accepted changes |
-| Pipeline duration | Time to trusted feedback |
-| Test coverage | Confidence in behavioural correctness |
-| Vulnerabilities discovered | Time to effective remediation |
-| Developer utilisation | End-to-end flow efficiency |
-| Cost per developer | Cost per delivered outcome |
-| AI adoption | Net value attributable to AI |
-| Software produced | Value delivered and maintained |
+| Existing emphasis          | Emerging emphasis                     |
+| -------------------------- | ------------------------------------- |
+| PR volume                  | Valuable, accepted changes            |
+| Pipeline duration          | Time to trusted feedback              |
+| Test coverage              | Confidence in behavioural correctness |
+| Vulnerabilities discovered | Time to effective remediation         |
+| Developer utilisation      | End-to-end flow efficiency            |
+| Cost per developer         | Cost per delivered outcome            |
+| AI adoption                | Net value attributable to AI          |
+| Software produced          | Value delivered and maintained        |
 
 It is worth coming back to Goodhart's Law one more time here. Giving human teams clumsy numerical targets is risky enough; giving autonomous systems hard numerical targets without thinking through the behaviours they will incentivise is an easy way to get fast, expensive output that misses the point.
 
@@ -215,20 +215,20 @@ It is worth coming back to Goodhart's Law one more time here. Giving human teams
 
 Rather than getting lost in speculation about which model or vendor will come out on top, platform engineering teams can focus on practical foundations over the next 12 to 24 months.
 
-| Capability | Immediate focus | Longer-term evolution |
-| --- | --- | --- |
-| Agent experience | Machine-readable golden paths | Governed agent self-service |
-| Source control | Risk-based PR categorisation | Automated assurance and merging |
-| CI/CD | Capacity, caching and feedback | Agent-optimised execution |
-| Quality engineering | Independent validation | Continuous behavioural assurance |
-| Security | Automated dependency management | Continuous remediation |
-| Software inventory | SBOMs and provenance | Living runtime software inventory |
-| Architecture | Executable reference patterns | Continuous architectural assurance |
-| Governance | Policy-as-code | Delegated, evidence-driven governance |
-| Change management | Automated evidence collection | Risk-based continuous delivery |
-| FinOps | AI cost attribution | Outcome-based unit economics |
-| People | AI literacy | Engineering supervision and delegation |
-| Product management | Structured requirements | Governed intent-to-delivery workflows |
+| Capability          | Immediate focus                 | Longer-term evolution                  |
+| ------------------- | ------------------------------- | -------------------------------------- |
+| Agent experience    | Machine-readable golden paths   | Governed agent self-service            |
+| Source control      | Risk-based PR categorisation    | Automated assurance and merging        |
+| CI/CD               | Capacity, caching and feedback  | Agent-optimised execution              |
+| Quality engineering | Independent validation          | Continuous behavioural assurance       |
+| Security            | Automated dependency management | Continuous remediation                 |
+| Software inventory  | SBOMs and provenance            | Living runtime software inventory      |
+| Architecture        | Executable reference patterns   | Continuous architectural assurance     |
+| Governance          | Policy-as-code                  | Delegated, evidence-driven governance  |
+| Change management   | Automated evidence collection   | Risk-based continuous delivery         |
+| FinOps              | AI cost attribution             | Outcome-based unit economics           |
+| People              | AI literacy                     | Engineering supervision and delegation |
+| Product management  | Structured requirements         | Governed intent-to-delivery workflows  |
 
 Most of these capabilities already exist in some form. The hard part is not inventing them from scratch, it is maturing them, driving real adoption, integrating them cleanly, and making them hold up at scale. Trying to predict which AI vendor will dominate a year from now is a poor bet. Investing in sound platform foundations that stay valuable regardless of how agentic AI evolves is a much safer one.
 

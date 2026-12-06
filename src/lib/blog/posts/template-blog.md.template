@@ -1,1 +1,20 @@
-git
+---
+title: 'Post title'
+date: 'YYYY-MM-DD'
+excerpt: 'A concise summary of the post.'
+tags: ['Tag']
+aiContributions: 'none'
+# Optional: blueskyUri: 'https://example.com/post'
+---
+
+# Post title
+
+Opening paragraph.
+
+## Section heading
+
+Section content.
+
+### Secondary heading
+
+Supporting content.

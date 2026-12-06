@@ -1,0 +1,295 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" aria-labelledby="title description">
+  <title id="title">AI-generated pull requests stuck behind review capacity</title>
+  <desc id="description">A tractor labelled Review Capacity leads a bumper-to-bumper queue of sleek sports cars labelled PR #101, PR #102, PR #103, and +97 PRs along a narrow Irish country road lined with stone walls. The caption reads: AI: "I can open 100 PRs today." Review queue: "Lovely. Join the tractor."</desc>
+
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d8ebee"/>
+      <stop offset="100%" stop-color="#f7f2e3"/>
+    </linearGradient>
+    <linearGradient id="roadGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#48534c"/>
+      <stop offset="100%" stop-color="#5a665e"/>
+    </linearGradient>
+    <clipPath id="sceneClip">
+      <rect x="40" y="96" width="880" height="318" rx="16"/>
+    </clipPath>
+  </defs>
+
+  <!-- Outer frame and card -->
+  <rect width="960" height="560" rx="28" fill="#f3ead8"/>
+  <rect x="20" y="20" width="920" height="520" rx="22" fill="#fffbf2" stroke="#1f3830" stroke-width="3.5"/>
+
+  <!-- Header -->
+  <text x="480" y="68" text-anchor="middle" fill="#1f3830" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="28" font-weight="800" letter-spacing="2.2">THROUGHPUT MEETS THE BOTTLENECK</text>
+
+  <!-- Clipped countryside scene -->
+  <g clip-path="url(#sceneClip)">
+    <!-- Sky -->
+    <rect x="40" y="96" width="880" height="224" fill="url(#skyGrad)"/>
+
+    <!-- Soft clouds -->
+    <g fill="#fffdf8" opacity="0.88">
+      <path d="M126 154 H216 A16 16 0 0 0 202 130 A22 22 0 0 0 160 126 A17 17 0 0 0 126 154 Z"/>
+      <path d="M412 142 H494 A14 14 0 0 0 482 121 A20 20 0 0 0 444 118 A15 15 0 0 0 412 142 Z"/>
+      <path d="M770 156 H846 A13 13 0 0 0 835 137 A18 18 0 0 0 801 135 A14 14 0 0 0 770 156 Z"/>
+    </g>
+
+    <!-- Rolling Irish hills -->
+    <path d="M40 270 Q210 178 430 242 T920 226 L920 326 L40 326 Z" fill="#9eb98f"/>
+    <path d="M40 294 Q280 222 550 274 T920 250 L920 330 L40 330 Z" fill="#779b6b"/>
+
+    <!-- Hedgerow behind the stone wall -->
+    <g fill="#4f7750">
+      <circle cx="88" cy="296" r="24"/>
+      <circle cx="122" cy="292" r="20"/>
+      <circle cx="290" cy="298" r="22"/>
+      <circle cx="322" cy="293" r="18"/>
+      <circle cx="510" cy="295" r="25"/>
+      <circle cx="546" cy="297" r="19"/>
+      <circle cx="716" cy="294" r="22"/>
+      <circle cx="854" cy="297" r="20"/>
+    </g>
+
+    <!-- Dry-stone wall -->
+    <rect x="40" y="296" width="880" height="22" fill="#989e93"/>
+    <g fill="#afb5aa" stroke="#5c645b" stroke-width="1.2">
+      <rect x="46" y="298" width="28" height="9" rx="2"/>
+      <rect x="78" y="298" width="34" height="9" rx="2"/>
+      <rect x="116" y="298" width="26" height="9" rx="2"/>
+      <rect x="146" y="298" width="36" height="9" rx="2"/>
+      <rect x="186" y="298" width="30" height="9" rx="2"/>
+      <rect x="220" y="298" width="32" height="9" rx="2"/>
+      <rect x="256" y="298" width="28" height="9" rx="2"/>
+      <rect x="288" y="298" width="36" height="9" rx="2"/>
+      <rect x="328" y="298" width="30" height="9" rx="2"/>
+      <rect x="362" y="298" width="34" height="9" rx="2"/>
+      <rect x="400" y="298" width="28" height="9" rx="2"/>
+      <rect x="432" y="298" width="36" height="9" rx="2"/>
+      <rect x="472" y="298" width="30" height="9" rx="2"/>
+      <rect x="506" y="298" width="34" height="9" rx="2"/>
+      <rect x="544" y="298" width="28" height="9" rx="2"/>
+      <rect x="576" y="298" width="36" height="9" rx="2"/>
+      <rect x="616" y="298" width="30" height="9" rx="2"/>
+      <rect x="650" y="298" width="34" height="9" rx="2"/>
+      <rect x="688" y="298" width="28" height="9" rx="2"/>
+      <rect x="720" y="298" width="36" height="9" rx="2"/>
+      <rect x="760" y="298" width="30" height="9" rx="2"/>
+      <rect x="794" y="298" width="34" height="9" rx="2"/>
+      <rect x="832" y="298" width="28" height="9" rx="2"/>
+      <rect x="864" y="298" width="36" height="9" rx="2"/>
+      <rect x="904" y="298" width="18" height="9" rx="2"/>
+    </g>
+    <g fill="#848b80" stroke="#5c645b" stroke-width="1.2">
+      <rect x="58" y="308" width="34" height="9" rx="2"/>
+      <rect x="96" y="308" width="28" height="9" rx="2"/>
+      <rect x="128" y="308" width="36" height="9" rx="2"/>
+      <rect x="168" y="308" width="30" height="9" rx="2"/>
+      <rect x="202" y="308" width="34" height="9" rx="2"/>
+      <rect x="240" y="308" width="28" height="9" rx="2"/>
+      <rect x="272" y="308" width="36" height="9" rx="2"/>
+      <rect x="312" y="308" width="30" height="9" rx="2"/>
+      <rect x="346" y="308" width="34" height="9" rx="2"/>
+      <rect x="384" y="308" width="28" height="9" rx="2"/>
+      <rect x="416" y="308" width="36" height="9" rx="2"/>
+      <rect x="456" y="308" width="30" height="9" rx="2"/>
+      <rect x="490" y="308" width="34" height="9" rx="2"/>
+      <rect x="528" y="308" width="28" height="9" rx="2"/>
+      <rect x="560" y="308" width="36" height="9" rx="2"/>
+      <rect x="600" y="308" width="30" height="9" rx="2"/>
+      <rect x="634" y="308" width="34" height="9" rx="2"/>
+      <rect x="672" y="308" width="28" height="9" rx="2"/>
+      <rect x="704" y="308" width="36" height="9" rx="2"/>
+      <rect x="744" y="308" width="30" height="9" rx="2"/>
+      <rect x="778" y="308" width="34" height="9" rx="2"/>
+      <rect x="816" y="308" width="28" height="9" rx="2"/>
+      <rect x="848" y="308" width="36" height="9" rx="2"/>
+      <rect x="888" y="308" width="32" height="9" rx="2"/>
+    </g>
+
+    <!-- Narrow country road -->
+    <rect x="40" y="318" width="880" height="78" fill="url(#roadGrad)"/>
+    <rect x="40" y="318" width="880" height="6" fill="#3a443e"/>
+    <line x1="56" y1="357" x2="904" y2="357" stroke="#f4d98c" stroke-width="4" stroke-dasharray="26 22" opacity="0.72"/>
+
+    <!-- Foreground grassy bank -->
+    <rect x="40" y="396" width="880" height="20" fill="#5c8456"/>
+    <line x1="40" y1="396" x2="920" y2="396" stroke="#395738" stroke-width="2.5"/>
+
+    <!-- Irish yellow diamond road-narrows sign -->
+    <g>
+      <rect x="879" y="274" width="6" height="44" fill="#5e6761" stroke="#1f3830" stroke-width="1.5"/>
+      <rect x="866" y="240" width="32" height="32" rx="4" transform="rotate(45 882 256)" fill="#f2bf38" stroke="#1f3830" stroke-width="3"/>
+      <path d="M875 266 L875 258 L879 252 L879 246 M889 266 L889 258 L885 252 L885 246" fill="none" stroke="#1f3830" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+
+    <!-- Ground contact shadows -->
+    <g fill="#26302b" opacity="0.34">
+      <ellipse cx="754" cy="376" rx="92" ry="7"/>
+      <ellipse cx="567" cy="376" rx="66" ry="6"/>
+      <ellipse cx="405" cy="376" rx="66" ry="6"/>
+      <ellipse cx="243" cy="376" rx="66" ry="6"/>
+      <ellipse cx="81" cy="376" rx="66" ry="6"/>
+    </g>
+
+    <!-- Tractor (facing right, setting the pace) -->
+    <g transform="translate(648 224)">
+      <!-- Exhaust smoke puffs -->
+      <circle cx="152" cy="4" r="7" fill="#d9e0dc" opacity="0.88"/>
+      <circle cx="134" cy="-8" r="10" fill="#e4e9e6" opacity="0.75"/>
+      <circle cx="112" cy="-18" r="12" fill="#eef2ef" opacity="0.58"/>
+
+      <!-- Exhaust stack -->
+      <path d="M160 64 L160 22 Q160 15 168 15" fill="none" stroke="#26332e" stroke-width="6.5" stroke-linecap="round"/>
+
+      <!-- Chassis underframe -->
+      <rect x="46" y="102" width="128" height="22" rx="5" fill="#2c3a35" stroke="#1f3830" stroke-width="3"/>
+
+      <!-- Engine hood -->
+      <path d="M98 56 L176 62 Q186 63 187 73 L188 108 L98 108 Z" fill="#dda027" stroke="#1f3830" stroke-width="3.5" stroke-linejoin="round"/>
+      <!-- Radiator grille and hood louvers -->
+      <rect x="176" y="68" width="10" height="34" rx="2" fill="#2c3a35"/>
+      <line x1="126" y1="75" x2="156" y2="77" stroke="#1f3830" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="126" y1="83" x2="156" y2="85" stroke="#1f3830" stroke-width="2.5" stroke-linecap="round"/>
+      <line x1="126" y1="91" x2="156" y2="93" stroke="#1f3830" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- Headlight -->
+      <ellipse cx="191" cy="76" rx="5" ry="6.5" fill="#fff2b2" stroke="#1f3830" stroke-width="2.5"/>
+
+      <!-- Cab body and window -->
+      <path d="M26 26 L102 26 L104 82 L24 82 Z" fill="#dda027" stroke="#1f3830" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M22 14 L104 14 Q109 14 109 20 L109 26 L18 26 L18 20 Q18 14 22 14 Z" fill="#2c3a35" stroke="#1f3830" stroke-width="3"/>
+      <path d="M35 32 L93 32 L95 68 L35 68 Z" fill="#d5ecf0" stroke="#1f3830" stroke-width="3" stroke-linejoin="round"/>
+
+      <!-- Farmer silhouette inside cab -->
+      <circle cx="62" cy="52" r="8" fill="#2c3a35"/>
+      <path d="M51 47 Q62 40 74 46 L76 49 L52 49 Z" fill="#466153"/>
+      <path d="M48 68 Q60 58 74 68 Z" fill="#2c3a35"/>
+      <line x1="82" y1="68" x2="88" y2="54" stroke="#1f3830" stroke-width="3" stroke-linecap="round"/>
+      <line x1="82" y1="53" x2="92" y2="57" stroke="#1f3830" stroke-width="3" stroke-linecap="round"/>
+
+      <!-- Slow-vehicle triangle on rear of cab -->
+      <polygon points="15,74 23,59 31,74" fill="#df5b38" stroke="#f7d469" stroke-width="2"/>
+
+      <!-- Rear mudguard curving over big tire -->
+      <path d="M14 108 A43 43 0 0 1 96 96" fill="none" stroke="#1f3830" stroke-width="13" stroke-linecap="round"/>
+      <path d="M14 108 A43 43 0 0 1 96 96" fill="none" stroke="#c8831a" stroke-width="7" stroke-linecap="round"/>
+
+      <!-- Big lugged rear tire -->
+      <circle cx="56" cy="114" r="36" fill="#222c29" stroke="#222c29" stroke-width="6" stroke-dasharray="6 7"/>
+      <circle cx="56" cy="114" r="32" fill="#222c29"/>
+      <circle cx="56" cy="114" r="17" fill="#e6c873" stroke="#1f3830" stroke-width="3"/>
+      <circle cx="56" cy="114" r="6" fill="#222c29"/>
+
+      <!-- Smaller front tire -->
+      <circle cx="168" cy="128" r="22" fill="#222c29" stroke="#222c29" stroke-width="4" stroke-dasharray="4 6"/>
+      <circle cx="168" cy="128" r="19" fill="#222c29"/>
+      <circle cx="168" cy="128" r="10" fill="#e6c873" stroke="#1f3830" stroke-width="2.5"/>
+      <circle cx="168" cy="128" r="3.5" fill="#222c29"/>
+    </g>
+
+    <!-- Car 1: Crimson sports car (PR #101) -->
+    <g transform="translate(494 320)">
+      <ellipse cx="6" cy="27" rx="8" ry="6" fill="#ff5a47" opacity="0.32"/>
+      <path d="M6 17 L18 17 L15 22 L4 22 Z" fill="#1f3830"/>
+      <path d="M8 37 L10 25 Q12 20 22 19 L40 17 L58 6 Q67 3 84 5 L106 17 L128 21 Q137 23 138 31 L138 37 Q138 41 132 41 L12 41 Q8 41 8 37 Z" fill="#cf563b" stroke="#1f3830" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M46 18 L61 9 Q69 7 82 8 L98 17 Z" fill="#d7edf0" stroke="#1f3830" stroke-width="2.5" stroke-linejoin="round"/>
+      <line x1="74" y1="8" x2="72" y2="18" stroke="#1f3830" stroke-width="2.2"/>
+      <line x1="26" y1="29" x2="114" y2="27" stroke="#1f3830" stroke-width="1.8" opacity="0.35"/>
+      <polygon points="129,24 136,25 135,29 128,28" fill="#fff3b8"/>
+      <rect x="8" y="25" width="5" height="5" rx="1" fill="#ff5a47"/>
+      <circle cx="30" cy="41.5" r="12.5" fill="#222c29"/>
+      <circle cx="30" cy="41.5" r="6" fill="#e8e4d8"/>
+      <circle cx="30" cy="41.5" r="2.2" fill="#222c29"/>
+      <circle cx="110" cy="41.5" r="12.5" fill="#222c29"/>
+      <circle cx="110" cy="41.5" r="6" fill="#e8e4d8"/>
+      <circle cx="110" cy="41.5" r="2.2" fill="#222c29"/>
+    </g>
+
+    <!-- Car 2: Teal performance coupe (PR #102) -->
+    <g transform="translate(332 320)">
+      <ellipse cx="6" cy="27" rx="8" ry="6" fill="#ff5a47" opacity="0.32"/>
+      <path d="M8 37 L10 25 Q12 20 22 19 L40 17 L58 6 Q67 3 84 5 L106 17 L128 21 Q137 23 138 31 L138 37 Q138 41 132 41 L12 41 Q8 41 8 37 Z" fill="#5291a1" stroke="#1f3830" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M46 18 L61 9 Q69 7 82 8 L98 17 Z" fill="#d7edf0" stroke="#1f3830" stroke-width="2.5" stroke-linejoin="round"/>
+      <line x1="74" y1="8" x2="72" y2="18" stroke="#1f3830" stroke-width="2.2"/>
+      <line x1="26" y1="29" x2="114" y2="27" stroke="#1f3830" stroke-width="1.8" opacity="0.35"/>
+      <polygon points="129,24 136,25 135,29 128,28" fill="#fff3b8"/>
+      <rect x="8" y="25" width="5" height="5" rx="1" fill="#ff5a47"/>
+      <circle cx="30" cy="41.5" r="12.5" fill="#222c29"/>
+      <circle cx="30" cy="41.5" r="6" fill="#e8e4d8"/>
+      <circle cx="30" cy="41.5" r="2.2" fill="#222c29"/>
+      <circle cx="110" cy="41.5" r="12.5" fill="#222c29"/>
+      <circle cx="110" cy="41.5" r="6" fill="#e8e4d8"/>
+      <circle cx="110" cy="41.5" r="2.2" fill="#222c29"/>
+    </g>
+
+    <!-- Car 3: Olive GT (PR #103) -->
+    <g transform="translate(170 320)">
+      <ellipse cx="6" cy="27" rx="8" ry="6" fill="#ff5a47" opacity="0.32"/>
+      <path d="M8 37 L10 25 Q12 20 22 19 L40 17 L58 6 Q67 3 84 5 L106 17 L128 21 Q137 23 138 31 L138 37 Q138 41 132 41 L12 41 Q8 41 8 37 Z" fill="#7c9661" stroke="#1f3830" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M46 18 L61 9 Q69 7 82 8 L98 17 Z" fill="#d7edf0" stroke="#1f3830" stroke-width="2.5" stroke-linejoin="round"/>
+      <line x1="74" y1="8" x2="72" y2="18" stroke="#1f3830" stroke-width="2.2"/>
+      <line x1="26" y1="29" x2="114" y2="27" stroke="#1f3830" stroke-width="1.8" opacity="0.35"/>
+      <polygon points="129,24 136,25 135,29 128,28" fill="#fff3b8"/>
+      <rect x="8" y="25" width="5" height="5" rx="1" fill="#ff5a47"/>
+      <circle cx="30" cy="41.5" r="12.5" fill="#222c29"/>
+      <circle cx="30" cy="41.5" r="6" fill="#e8e4d8"/>
+      <circle cx="30" cy="41.5" r="2.2" fill="#222c29"/>
+      <circle cx="110" cy="41.5" r="12.5" fill="#222c29"/>
+      <circle cx="110" cy="41.5" r="6" fill="#e8e4d8"/>
+      <circle cx="110" cy="41.5" r="2.2" fill="#222c29"/>
+    </g>
+
+    <!-- Car 4: Peeking in from left edge (+97 PRs) -->
+    <g transform="translate(8 320)">
+      <path d="M8 37 L10 25 Q12 20 22 19 L40 17 L58 6 Q67 3 84 5 L106 17 L128 21 Q137 23 138 31 L138 37 Q138 41 132 41 L12 41 Q8 41 8 37 Z" fill="#707882" stroke="#1f3830" stroke-width="3.2" stroke-linejoin="round"/>
+      <path d="M46 18 L61 9 Q69 7 82 8 L98 17 Z" fill="#d7edf0" stroke="#1f3830" stroke-width="2.5" stroke-linejoin="round"/>
+      <line x1="74" y1="8" x2="72" y2="18" stroke="#1f3830" stroke-width="2.2"/>
+      <polygon points="129,24 136,25 135,29 128,28" fill="#fff3b8"/>
+      <circle cx="110" cy="41.5" r="12.5" fill="#222c29"/>
+      <circle cx="110" cy="41.5" r="6" fill="#e8e4d8"/>
+      <circle cx="110" cy="41.5" r="2.2" fill="#222c29"/>
+    </g>
+
+    <!-- Floating labels -->
+    <g font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" text-anchor="middle">
+      <!-- Tractor badge -->
+      <rect x="650" y="130" width="218" height="30" rx="15" fill="#1f3830"/>
+      <polygon points="752,160 766,160 759,169" fill="#1f3830"/>
+      <text x="759" y="150" fill="#fffbf2" font-size="12.5" font-weight="700" letter-spacing="0.8">REVIEW CAPACITY · 15 KM/H</text>
+
+      <!-- PR pills -->
+      <g>
+        <rect x="529" y="264" width="76" height="26" rx="13" fill="#fffbf2" stroke="#1f3830" stroke-width="2"/>
+        <polygon points="562,290 572,290 567,297" fill="#1f3830"/>
+        <text x="567" y="281.5" fill="#1f3830" font-size="12.5" font-weight="700">PR #101</text>
+      </g>
+      <g>
+        <rect x="367" y="264" width="76" height="26" rx="13" fill="#fffbf2" stroke="#1f3830" stroke-width="2"/>
+        <polygon points="400,290 410,290 405,297" fill="#1f3830"/>
+        <text x="405" y="281.5" fill="#1f3830" font-size="12.5" font-weight="700">PR #102</text>
+      </g>
+      <g>
+        <rect x="205" y="264" width="76" height="26" rx="13" fill="#fffbf2" stroke="#1f3830" stroke-width="2"/>
+        <polygon points="238,290 248,290 243,297" fill="#1f3830"/>
+        <text x="243" y="281.5" fill="#1f3830" font-size="12.5" font-weight="700">PR #103</text>
+      </g>
+      <g>
+        <rect x="54" y="264" width="82" height="26" rx="13" fill="#fffbf2" stroke="#1f3830" stroke-width="2" stroke-dasharray="4 3"/>
+        <text x="95" y="281.5" fill="#1f3830" font-size="12.5" font-weight="700">+97 PRs</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- Crisp border around the scene frame -->
+  <rect x="40" y="96" width="880" height="318" rx="16" fill="none" stroke="#1f3830" stroke-width="3"/>
+
+  <!-- Bottom dialogue caption -->
+  <text x="480" y="462" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="23" font-weight="700">
+    <tspan fill="#c44d34">AI:</tspan>
+    <tspan fill="#1f3830"> "I can open 100 PRs today."</tspan>
+  </text>
+  <text x="480" y="500" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="22" font-weight="600">
+    <tspan fill="#3a6b52">Review queue:</tspan>
+    <tspan fill="#1f3830"> "Lovely. Join the tractor."</tspan>
+  </text>
+</svg>

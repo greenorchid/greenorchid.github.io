@@ -4,6 +4,7 @@ date: '2026-12-06'
 excerpt: 'We are accelerating our ability to produce software without necessarily accelerating our ability to validate, secure, govern, release and operate it. The next challenge for platform engineering is preparing the enterprise for the consequences of AI adoption, rather than simply facilitating its adoption.'
 tags: ['AI', 'Agentic AI', 'Platform Engineering', 'SDLC', 'Software Engineering', 'Governance']
 aiContributions: 'none'
+blueskyUri: 'at://did:plc:oo4sqwem2prw2yebqexllrx3/app.bsky.feed.post/3n3yvwdlbrn22'
 ---
 
 ## You Can Only Drive as Fast as the Tractor in Front of You

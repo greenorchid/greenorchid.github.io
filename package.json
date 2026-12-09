@@ -20,7 +20,7 @@
 	"devDependencies": {
 		"@eslint/compat": "^2.0.5",
 		"@eslint/js": "^10.0.1",
-		"@playwright/test": "^1.59.1",
+		"@playwright/test": "^1.65.2",
 		"@sveltejs/adapter-auto": "^9.0.0",
 		"@sveltejs/adapter-static": "^4.0.1",
 		"@sveltejs/kit": "^3.4.0",
@@ -29,13 +29,13 @@
 		"@tailwindcss/vite": "^4.2.4",
 		"@testing-library/jest-dom": "^8.0.0",
 		"@testing-library/svelte": "^5.3.1",
-		"@types/node": "^26.6.6",
+		"@types/node": "^26.6.11",
 		"ajv": "^8.18.0",
 		"ajv-formats": "^3.0.1",
 		"eslint": "^10.2.1",
 		"eslint-config-prettier": "^10.1.8",
 		"eslint-plugin-svelte": "^3.17.1",
-		"globals": "^17.5.0",
+		"globals": "^17.15.0",
 		"gray-matter": "^4.0.3",
 		"husky": "^9.1.7",
 		"jsdom": "^31.0.1",
@@ -54,9 +54,9 @@
 		"@bluesky-social/api": "^0.17.3",
 		"@bluesky-social/oauth-client-browser": "^0.3.33",
 		"highlight.js": "^11.11.1",
-		"marked": "^18.0.2",
+		"marked": "^18.4.0",
 		"marked-highlight": "^2.2.4",
-		"mermaid": "^12.3.0",
+		"mermaid": "^12.4.1",
 		"tippy.js": "^6.3.7"
 	}
 }

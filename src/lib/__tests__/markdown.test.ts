@@ -1,5 +1,11 @@
 import { describe, it, expect } from 'vitest';
-import { parseMarkdown, calculateReadingTime, renderMarkdown, parseFrontmatter } from '../markdown';
+import {
+	parseMarkdown,
+	calculateReadingTime,
+	renderMarkdown,
+	parseFrontmatter,
+	slugifyHeading
+} from '../markdown';
 
 describe('markdown utility', () => {
 	describe('parseFrontmatter', () => {
@@ -71,19 +77,59 @@ describe('markdown utility', () => {
 		});
 	});
 
+	describe('slugifyHeading', () => {
+		it('should convert heading text into a lowercase hyphenated slug', () => {
+			expect(slugifyHeading('Not all changes are created equal')).toBe(
+				'not-all-changes-are-created-equal'
+			);
+		});
+
+		it('should strip punctuation and inline HTML tags', () => {
+			expect(slugifyHeading('What is <code>marked</code>? (Part 1!)')).toBe(
+				'what-is-marked-part-1'
+			);
+		});
+	});
+
 	describe('renderMarkdown', () => {
-		it('should render basic markdown to HTML', () => {
+		it('should render basic markdown to HTML with heading anchors', () => {
 			const content = '## Hello\nWorld';
 			const html = renderMarkdown(content);
-			expect(html).toContain('<h2>Hello</h2>');
+			expect(html).toContain('<h2 id="hello"');
+			expect(html).toContain('href="#hello"');
+			expect(html).toContain('aria-label="Link to Hello"');
 			expect(html).toContain('<p>World</p>');
+		});
+
+		it('should render linkable anchor IDs for H3 headings', () => {
+			const content = '### Not all changes are created equal';
+			const html = renderMarkdown(content);
+			expect(html).toContain('<h3 id="not-all-changes-are-created-equal"');
+			expect(html).toContain('href="#not-all-changes-are-created-equal"');
+			expect(html).toContain('group-hover:opacity-100');
+		});
+
+		it('should deduplicate identical heading slugs within the same document', () => {
+			const content = '## Summary\n\nText\n\n## Summary\n\nMore text\n\n### Summary';
+			const html = renderMarkdown(content);
+			expect(html).toContain('id="summary"');
+			expect(html).toContain('id="summary-1"');
+			expect(html).toContain('id="summary-2"');
+		});
+
+		it('should reset duplicate heading counters across separate renderMarkdown calls', () => {
+			const first = renderMarkdown('## Intro');
+			const second = renderMarkdown('## Intro');
+			expect(first).toContain('id="intro"');
+			expect(second).toContain('id="intro"');
+			expect(second).not.toContain('id="intro-1"');
 		});
 
 		it('should strip H1 tags', () => {
 			const content = '# Main Title\n## Subtitle';
 			const html = renderMarkdown(content);
-			expect(html).not.toContain('<h1>Main Title</h1>');
-			expect(html).toContain('<h2>Subtitle</h2>');
+			expect(html).not.toContain('Main Title');
+			expect(html).toContain('<h2 id="subtitle"');
 		});
 
 		it('should apply syntax highlighting', () => {

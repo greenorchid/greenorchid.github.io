@@ -1,9 +1,49 @@
-import { marked } from 'marked';
+import { marked, type Tokens } from 'marked';
 import { markedHighlight } from 'marked-highlight';
 import hljs from 'highlight.js';
 
+let headingSlugCounts = new Map<string, number>();
+
+/**
+ * Convert heading HTML/text into a URL-friendly anchor slug.
+ */
+export function slugifyHeading(text: string): string {
+	return text
+		.replace(/<[^>]+>/g, '')
+		.replace(/&(?:amp|lt|gt|quot|#39|apos);/g, '')
+		.toLowerCase()
+		.replace(/[^\w\s-]/g, '')
+		.trim()
+		.replace(/[\s_-]+/g, '-');
+}
+
+function getUniqueHeadingSlug(text: string): string {
+	const base = slugifyHeading(text) || 'section';
+	const count = headingSlugCounts.get(base) ?? 0;
+	headingSlugCounts.set(base, count + 1);
+	return count === 0 ? base : `${base}-${count}`;
+}
+
+function escapeAttribute(text: string): string {
+	return text
+		.replace(/<[^>]+>/g, '')
+		.replace(/"/g, '&quot;')
+		.trim();
+}
+
 marked.use(
 	{
+		renderer: {
+			heading({ tokens, depth }: Tokens.Heading) {
+				const text = this.parser.parseInline(tokens);
+				if (depth === 1) {
+					return `<h1>${text}</h1>\n`;
+				}
+				const id = getUniqueHeadingSlug(text);
+				const label = escapeAttribute(text);
+				return `<h${depth} id="${id}" class="group scroll-mt-20">${text}<a href="#${id}" class="heading-anchor ml-2 inline-block no-underline opacity-0 transition-opacity group-hover:opacity-100 focus:opacity-100" aria-label="Link to ${label}">#</a></h${depth}>\n`;
+			}
+		},
 		extensions: [
 			{
 				// support mermaid diagrams in marked via tokenizer bfore rendering
@@ -139,6 +179,7 @@ export function calculateReadingTime(text: string): number {
 }
 
 export function renderMarkdown(content: string): string {
+	headingSlugCounts = new Map<string, number>();
 	const html = marked(content) as string;
 	return html.replace(/<h1[^>]*>.*?<\/h1>/i, '');
 }

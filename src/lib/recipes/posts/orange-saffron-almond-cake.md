@@ -8,7 +8,8 @@ ingredients:
   Cake Btter:
     - Whole clementines: 450g (to yield 320g cooked purée)
     - Caster sugar: 250g
-    - Ground almonds: 200g
+    - Ground almonds: 165g
+    - Gluten free self-raising flour: 35g
     - Large eggs: 4
     - Gluten-free baking powder: 1 tsp
     - Saffron strands: 0.5 tsp
@@ -31,7 +32,7 @@ blueskyUri: 'at://did:plc:oo4sqwem2prw2yebqexllrx3/app.bsky.feed.post/3n3jj3itix
 
 A wonderfully moist, naturally gluten-free cake combining the bright citrus flavour of whole clementines with the delicate floral notes of saffron.
 
-Inspired by a traditional whole-citrus almond cake, this version uses a carefully measured quantity of cooked clementine purée to ensure a consistent texture, with additional sugar for balanced sweetness.
+Inspired by a traditional whole-citrus almond cake, this version uses a carefully measured quantity of cooked clementine purée to ensure a consistent texture, with additional sugar for balanced sweetness. A small portion of gluten free flour helps maintain the structure & moistness of the cake, and allows a full Lidl 165g packet of ground almonds to be used up in a single recipe.
 
 A light clementine syrup is brushed over the warm cake, enhancing its citrus flavour while keeping the crumb beautifully moist.
 
@@ -122,7 +123,7 @@ Approximate values for one of 8 slices, including the clementine syrup but exclu
 - **Make ahead:** This cake is particularly good the following day, once the citrus and saffron flavours have developed.
 - **Storage:** Store in an airtight container in the refrigerator for up to 4 days. Bring to room temperature before serving.
 - **Freezing:** The cake can be frozen without the mascarpone cream for up to 2 months. Wrap tightly and defrost overnight in the refrigerator.
-- **Gluten-free:** Naturally gluten-free when prepared with certified gluten-free baking powder.
+- **Gluten-free:** Naturally gluten-free when prepared with certified gluten-free baking powder & flour. For consistency, and as there are many various blends of Gluten Free self-raising flour, I use Odlums.
 - **Serving suggestion:** Fresh clementine segments and lightly sweetened mascarpone cream complement the citrus and floral flavours beautifully.
 
 ---

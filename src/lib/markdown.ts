@@ -4,12 +4,26 @@ import hljs from 'highlight.js';
 
 let headingSlugCounts = new Map<string, number>();
 
+function stripHtmlTags(text: string): string {
+	let result = '';
+	let inTag = false;
+	for (const char of text) {
+		if (char === '<') {
+			inTag = true;
+		} else if (char === '>' && inTag) {
+			inTag = false;
+		} else if (!inTag) {
+			result += char;
+		}
+	}
+	return result;
+}
+
 /**
  * Convert heading HTML/text into a URL-friendly anchor slug.
  */
 export function slugifyHeading(text: string): string {
-	return text
-		.replace(/<[^>]+>/g, '')
+	return stripHtmlTags(text)
 		.replace(/&(?:amp|lt|gt|quot|#39|apos);/g, '')
 		.toLowerCase()
 		.replace(/[^\w\s-]/g, '')
@@ -25,9 +39,11 @@ function getUniqueHeadingSlug(text: string): string {
 }
 
 function escapeAttribute(text: string): string {
-	return text
-		.replace(/<[^>]+>/g, '')
+	return stripHtmlTags(text)
+		.replace(/&/g, '&amp;')
 		.replace(/"/g, '&quot;')
+		.replace(/</g, '&lt;')
+		.replace(/>/g, '&gt;')
 		.trim();
 }
 

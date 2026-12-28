@@ -5,6 +5,7 @@ excerpt: 'Predictions for AI in 2027, where we will witness the evolution of AI 
 tags: ['AI', 'Predictions', '2027', 'Artificial Intelligence']
 aiContributions: 'partial'
 # Optional: blueskyUri: 'https://example.com/post'
+blueskyUri: 'at://did:plc:oo4sqwem2prw2yebqexllrx3/app.bsky.feed.post/3n5qivyqwvz2c'
 ---
 
 # 2027 Predictions for AI

@@ -21,15 +21,15 @@ Long-horizon agents need durable state, resumable execution, revocable permissio
 
 ## Agents become a first-class cloud workload type.
 
-The Kubernetes pod may remain an execution unit, but not the unit of agent identity, scheduling or lifecycle. CNCF’s Agent Substrate (https://www.cncf.io/projects/agent-substrate/) illustrates the emerging abstraction. I can foresee number of new/VC investments in this space emerging in 2027. We've laboured on this before around the [execution environments](./governed-agents-in-the-sdlc) of these agents.
+The Kubernetes pod may remain an execution unit, but not the unit of agent identity, scheduling or lifecycle. CNCF’s Agent Substrate (https://www.cncf.io/projects/agent-substrate/) illustrates the emerging abstraction. I can foresee number of new/VC investments in this space emerging in 2027. We've laboured on this before around the [execution environments](./governed-agents-in-the-sdlc#a-fresh-workspace-every-time) of these agents.
 
 ## The agent-native web.
 
-We've captured this [before](./hidden-bottlenecks-agentic-engineering-platform). AI is a new kind of consumer. Websites and internal platforms increasingly expose explicit actions rather than forcing agents to interpret human-facing screens. [Chrome’s WebMCP](https://developer.chrome.com/docs/ai/webmcp/compare-mcp) is a useful example. Note, I'm explicitly stating that interoperability does not remove the need for authorisation (a hard-fought lesson we've learned )
+We've captured this [before](./hidden-bottlenecks-agentic-engineering-platform#a-new-consumer-of-the-engineering-platform). AI is a new kind of consumer. Websites and internal platforms increasingly expose explicit actions rather than forcing agents to interpret human-facing screens. [Chrome’s WebMCP](https://developer.chrome.com/docs/ai/webmcp/compare-mcp) is a useful example. Note, I'm explicitly stating that interoperability does not remove the need for authorisation. We have repeatedly made systems easier for machines to interact with, then had to strengthen the authorization boundary. The agent-native web must avoid repeating that cycle. (E.g. [WordPress & XML-RPC](https://wordpress.org/news/2020/10/wordpress-5-5-2-security-and-maintenance-release/), [GitLab & GraphQL 04/2026](https://docs.gitlab.com/releases/patches/patch-release-gitlab-18-10-3-released/))
 
 ## The agent supply chain.
 
-Again, we've picked up on this before via some mandatory changes required to support an agentic enginering platform. As skills, tools, context and sandbox components become portable, expect versioning, provenance and assurance of the complete agent configuration, not just the model. AAIF’s [new projects](https://www.linuxfoundation.org/press/agentic-ai-foundation-announces-four-new-projects-agent-skills-open-responses-openenv-and-opensandbox?utm_source=chatgpt.com) support that direction.
+Again, we've picked up on this [before](./hidden-bottlenecks-agentic-engineering-platform#knowing-what-we-actually-run) via some mandatory changes required to support an agentic enginering platform. As skills, tools, context and sandbox components become portable, expect versioning, provenance and assurance of the complete agent configuration, not just the model. AAIF’s [new projects](https://www.linuxfoundation.org/press/agentic-ai-foundation-announces-four-new-projects-agent-skills-open-responses-openenv-and-opensandbox?utm_source=chatgpt.com) support that direction.
 
 ## Handover Protocol is via spec-driven development.
 

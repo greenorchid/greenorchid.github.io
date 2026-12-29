@@ -145,6 +145,34 @@ describe('markdown utility', () => {
 			expect(html).toContain('data-mermaid-src="graph TD;\n  A-->B;\n"');
 			expect(html).toContain('graph TD;\n  A-->B;');
 		});
+
+		it('should support {:target="_blank"} on markdown links with new-tab indicator', () => {
+			const content = 'Read [this article](https://example.com){:target="_blank"} for more.';
+			const html = renderMarkdown(content);
+			expect(html).toContain(
+				'<a href="https://example.com" target="_blank" rel="noopener noreferrer">this article<svg'
+			);
+			expect(html).toContain('aria-hidden="true"');
+			expect(html).toContain('<span class="sr-only"> (opens in a new tab)</span></a>');
+			expect(html).not.toContain('{:target="_blank"}');
+		});
+
+		it('should support {:target="_blank"} with inline formatting and optional title', () => {
+			const content =
+				'[**Example** site](https://example.com "Example Title"){: target=\'_blank\' }';
+			const html = renderMarkdown(content);
+			expect(html).toContain(
+				'<a href="https://example.com" title="Example Title" target="_blank" rel="noopener noreferrer"><strong>Example</strong> site<svg'
+			);
+			expect(html).toContain('<span class="sr-only"> (opens in a new tab)</span></a>');
+		});
+
+		it('should leave regular markdown links unchanged', () => {
+			const content = 'Visit [internal](/blog) page.';
+			const html = renderMarkdown(content);
+			expect(html).toContain('<a href="/blog">internal</a>');
+			expect(html).not.toContain('target="_blank"');
+		});
 	});
 
 	describe('parseMarkdown', () => {

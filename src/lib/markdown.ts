@@ -79,6 +79,35 @@ marked.use(
 						};
 					}
 				}
+			},
+			{
+				// support Kramdown-style {:target="_blank"} on markdown links
+				name: 'linkWithTarget',
+				level: 'inline',
+				start(src: string) {
+					return src.match(/\[/)?.index;
+				},
+				tokenizer(src: string) {
+					const match =
+						/^\[([^\]]+)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)\{:\s*target=["']_blank["']\s*\}/.exec(src);
+					if (match) {
+						return {
+							type: 'linkWithTarget',
+							raw: match[0],
+							href: match[2],
+							title: match[3] || '',
+							tokens: this.lexer.inlineTokens(match[1])
+						};
+					}
+				},
+				renderer(token: Tokens.Generic) {
+					const text = this.parser.parseInline(token.tokens || []);
+					const href = escapeAttribute(String(token.href || ''));
+					const titleAttr = token.title ? ` title="${escapeAttribute(String(token.title))}"` : '';
+					const externalIcon =
+						'<svg xmlns="http://www.w3.org/2000/svg" class="ml-1 inline-block h-3.5 w-3.5 align-text-top" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6m4-3h6v6m-11 5L21 3" /></svg>';
+					return `<a href="${href}"${titleAttr} target="_blank" rel="noopener noreferrer">${text}${externalIcon}<span class="sr-only"> (opens in a new tab)</span></a>`;
+				}
 			}
 		]
 	},

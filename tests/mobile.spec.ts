@@ -1,30 +1,25 @@
 import { test, expect } from '@playwright/test';
 
-test('page loads', async ({ page }) => {
+test('homepage presents engineering leadership', async ({ page }) => {
 	await page.goto('/');
-	await expect(page.locator('body')).toBeVisible();
+	await expect(page.getByRole('heading', { level: 1, name: /Marc Behan/ })).toBeVisible();
+	await expect(page.getByRole('heading', { name: 'How I lead' })).toBeVisible();
 });
 
-test('mobile navigation elements exist', async ({ page, isMobile }) => {
+test('primary navigation exposes direct links at every viewport', async ({ page }) => {
 	await page.goto('/');
+	const nav = page.getByRole('banner').getByRole('navigation', { name: 'Primary' });
+	await expect(nav).toBeVisible();
 
-	// Check header exists
-	await expect(page.getByRole('banner')).toBeAttached();
-
-	if (isMobile) {
-		// Check hamburger button exists in mobile layout
-		const hamburger = page.locator('.flex.md\\:hidden [aria-label="Toggle menu"]').first();
-		await expect(hamburger).toBeAttached();
-
-		// Hamburger tooltip verified manually (Playwright hover unreliable on mobile)
-	} else {
-		// Desktop: nav should exist
-		const nav = page.locator('.hidden.md\\:flex nav');
-		await expect(nav).toBeAttached();
+	for (const [name, path] of Object.entries({
+		Writing: '/blog',
+		Recipes: '/recipes',
+		Links: '/links',
+		About: '/about'
+	})) {
+		const link = nav.getByRole('link', { name, exact: true });
+		await expect(link).toBeVisible();
+		await expect(link).toHaveAttribute('href', path);
+		await expect(link).toBeInViewport();
 	}
 });
-
-// Popover test is skipped due to Playwright compatibility issues with Svelte reactivity in headless mode
-// Functionality verified manually: popover opens on button click and closes on outside click
-// Tooltip tests commented out due to Playwright compatibility issues with Tippy.js in headless mode
-// Functionality verified manually: tooltips appear on hover/focus/touch for all buttons

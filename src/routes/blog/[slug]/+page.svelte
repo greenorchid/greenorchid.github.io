@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { schema } from '$lib/schema';
 	import { onMount } from 'svelte';
 	import 'highlight.js/styles/github-dark.css';
 	import { goto } from '$app/navigation';
@@ -75,6 +76,26 @@
 		}
 	}
 </script>
+
+<svelte:head>
+	{#if post}
+		<title>{post.title} | Marc Behan</title>
+		<meta name="description" content={post.excerpt} />
+		<link rel="canonical" href={'https://behan.dev/blog/' + post.slug} />
+		<link rel="alternate" type="text/markdown" href={'/markdown/blog/' + post.slug + '.md'} />
+		<svelte:element this={'script'} type="application/ld+json">
+			{schema({
+				'@type': 'BlogPosting',
+				headline: post.title,
+				url: 'https://behan.dev/blog/' + post.slug,
+				description: post.excerpt,
+				datePublished: post.date,
+				keywords: post.tags,
+				author: { '@type': 'Person', name: 'Marc Behan', url: 'https://behan.dev/' }
+			})}
+		</svelte:element>
+	{/if}
+</svelte:head>
 
 {#if post}
 	<article id="main-content" class="container mx-auto max-w-4xl px-4 py-8">

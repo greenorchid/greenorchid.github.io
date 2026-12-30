@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { schema } from '$lib/schema';
 	import { onMount } from 'svelte';
 	import 'highlight.js/styles/github-dark.css';
 	import IngredientsList from '$lib/components/IngredientsList.svelte';
@@ -20,6 +21,31 @@
 		initializeAgent();
 	});
 </script>
+
+<svelte:head>
+	{#if recipe}
+		<title>{recipe.title} | Marc Behan</title>
+		<meta name="description" content={recipe.excerpt} />
+		<link rel="canonical" href={'https://behan.dev/recipes/' + recipe.slug} />
+		<link rel="alternate" type="text/markdown" href={'/markdown/recipes/' + recipe.slug + '.md'} />
+		<svelte:element this={'script'} type="application/ld+json">
+			{schema({
+				'@type': 'Recipe',
+				name: recipe.title,
+				recipeYield: recipe.servings ? String(recipe.servings) : undefined,
+				recipeIngredient: recipe.ingredients?.map(
+					(i: { amount: number; unit?: string; name: string; notes?: string }) =>
+						[i.amount, i.unit, i.name, i.notes].filter(Boolean).join(' ')
+				),
+				url: 'https://behan.dev/recipes/' + recipe.slug,
+				description: recipe.excerpt,
+				datePublished: recipe.date,
+				keywords: recipe.tags,
+				author: { '@type': 'Person', name: 'Marc Behan', url: 'https://behan.dev/' }
+			})}
+		</svelte:element>
+	{/if}
+</svelte:head>
 
 {#if recipe}
 	<article id="main-content" class="container mx-auto max-w-4xl px-4 py-8">

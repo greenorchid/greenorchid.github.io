@@ -1,3 +1,8 @@
+<svelte:head>
+	<title>About | Marc Behan</title>
+	<link rel="canonical" href="https://behan.dev/about" />
+</svelte:head>
+
 <div id="main-content" class="container mx-auto max-w-4xl px-4 py-8">
 	<h1 class="mb-8 text-4xl font-bold text-gray-900 md:text-5xl dark:text-gray-100">About Me</h1>
 

@@ -1,6 +1,7 @@
 ---
 title: 'Hidden bottlenecks for an engineering platform in the age of agentic AI'
 date: '2026-12-06'
+featured: 1
 excerpt: 'We are accelerating our ability to produce software without necessarily accelerating our ability to validate, secure, govern, release and operate it. The next challenge for platform engineering is preparing the enterprise for the consequences of AI adoption, rather than simply facilitating its adoption.'
 tags: ['AI', 'Agentic AI', 'Platform Engineering', 'SDLC', 'Software Engineering', 'Governance']
 aiContributions: 'none'

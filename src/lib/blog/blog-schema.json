@@ -11,6 +11,11 @@
 		"excerpt": {
 			"type": "string"
 		},
+		"featured": {
+			"type": "integer",
+			"minimum": 1,
+			"description": "Homepage rank in Selected Perspectives. Lower numbers appear first. Omit for archive only."
+		},
 		"tags": {
 			"type": "array",
 			"items": {

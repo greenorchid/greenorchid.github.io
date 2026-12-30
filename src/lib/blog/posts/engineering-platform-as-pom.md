@@ -1,6 +1,7 @@
 ---
 title: 'Platform Engineering transformed into a Product Orientated Model'
 date: '2026-02-23'
+featured: 3
 excerpt: 'Transforming from DevOps to Platform Engineering, and from SAFe to POM'
 tags: ['DevOps', 'Platform Engineering', 'Organisation Structure', 'Engineering Guilds', 'POM']
 aiContributions: 'none'

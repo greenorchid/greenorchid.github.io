@@ -2,16 +2,18 @@ import { parseMarkdown, calculateReadingTime } from '$lib/markdown';
 
 interface Frontmatter {
 	title?: string;
+	featured?: string | number;
 	date?: string | Date;
 	excerpt?: string;
 	tags?: string | string[];
 	aiContributions?: string;
 	blueskyUri?: string;
-	[key: string]: string | string[] | Date | undefined;
+	[key: string]: string | string[] | number | Date | undefined;
 }
 
 export interface BlogPost {
 	slug: string;
+	featured?: number;
 	title: string;
 	date: string;
 	excerpt: string;
@@ -44,6 +46,13 @@ export function getAllPosts(): BlogPost[] {
 	return posts.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
 }
 
+// Stable sort preserves the newest-first order from getAllPosts for tied ranks.
+export function selectedPerspectives(posts: BlogPost[]): BlogPost[] {
+	return posts
+		.filter((post): post is BlogPost & { featured: number } => post.featured !== undefined)
+		.sort((a, b) => a.featured - b.featured);
+}
+
 export function getPostBySlug(slug: string): BlogPost | null {
 	const path = `/src/lib/blog/posts/${slug}.md`;
 	const content = postsModules[path] as string | undefined;
@@ -68,6 +77,7 @@ export function parseMarkdownFile(content: string, slug: string): BlogPost {
 		const excerpt = data.excerpt || '';
 		const aiContributions = data.aiContributions || 'none';
 		const blueskyUri = data.blueskyUri;
+		const rank = Number(data.featured);
 
 		// Normalize tags
 		let tags: string[] = [];
@@ -94,6 +104,7 @@ export function parseMarkdownFile(content: string, slug: string): BlogPost {
 			content: markdownContent,
 			html,
 			readingTime: calculateReadingTime(markdownContent),
+			featured: Number.isSafeInteger(rank) && rank > 0 ? rank : undefined,
 			blueskyUri
 		};
 	} catch (error) {

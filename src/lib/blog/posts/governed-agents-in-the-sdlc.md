@@ -1,6 +1,7 @@
 ---
 title: 'Giving AI Agents the Keys? Not Just Yet.'
 date: '2026-11-26'
+featured: 2
 excerpt: 'Some thoughts from ongoing engineering-platform work on secure agent execution, the SDLC bottlenecks nobody wants to inherit, and why governance is easier to build in than bolt on.'
 tags: ['AI', 'FinOS', 'SDLC', 'Governance', 'Agentic AI', 'Platform Engineering']
 aiContributions: 'partial'

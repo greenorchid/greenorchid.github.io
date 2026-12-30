@@ -4,6 +4,9 @@ date: 'YYYY-MM-DD'
 excerpt: 'A concise summary of the post.'
 tags: ['Tag']
 aiContributions: 'none'
+# Optional homepage rank in Selected Perspectives. Lowest first, ties newest first.
+# Uncomment the next line to feature this post. Omit for archive only.
+# featured: 1
 # Optional: blueskyUri: 'https://example.com/post'
 ---
 

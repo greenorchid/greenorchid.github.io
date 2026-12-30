@@ -5,31 +5,26 @@
 	import ReducedMotionToggle from '$lib/components/ReducedMotionToggle.svelte';
 	import ModeToggle from '$lib/components/ModeToggle.svelte';
 	import StyleToggle from '$lib/components/StyleToggle.svelte';
-	import HamburgerMenu from '$lib/components/HamburgerMenu.svelte';
 
 	import { page } from '$app/state';
 	import { isActive } from '$lib/utils';
 	import { resolve } from '$app/paths';
-	import { goto } from '$app/navigation';
 	import { CONFIG } from '$lib/config';
 
 	let currentPage = $derived(page.url.pathname);
 
-	let showNavDropdown = $state(false);
 	let showAccessibilityDropdown = $state(false);
 
 	function closeDropdowns() {
-		showNavDropdown = false;
 		showAccessibilityDropdown = false;
 	}
 
 	const navLinks = [
-		{ href: '/', label: 'Home' },
-		{ href: '/blog', label: 'Blog' },
+		{ href: '/blog', label: 'Writing' },
 		{ href: '/recipes', label: 'Recipes' },
 		{ href: '/links', label: 'Links' },
 		{ href: '/about', label: 'About' }
-	];
+	] as const;
 
 	onMount(() => {
 		function handleClickOutside(event: MouseEvent) {
@@ -75,7 +70,7 @@
 </a>
 
 <header
-	class="sticky top-0 z-50 flex items-center justify-between bg-white p-4 shadow-sm dark:bg-gray-900"
+	class="sticky top-0 z-50 flex flex-wrap items-center justify-between bg-white px-2 py-1 shadow-sm lg:px-5 dark:bg-gray-900"
 >
 	<!-- Logo and brand on left -->
 	<div class="flex flex-shrink-0 items-center gap-3">
@@ -85,25 +80,8 @@
 		</a>
 	</div>
 
-	<!-- Navigation links centered -->
-	<nav class="hidden flex-1 justify-center md:flex">
-		<div class="flex gap-6">
-			{#each navLinks as link (link.href)}
-				<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
-				<button
-					onclick={() => goto(resolve(link.href as '/'))}
-					class={getLinkClass(link.href)}
-					aria-current={isActive(link.href, currentPage) ? 'page' : undefined}
-				>
-					{link.label}
-				</button>
-			{/each}
-		</div>
-	</nav>
-
 	<!-- Mobile triggers -->
-	<div class="flex gap-2 md:hidden">
-		<HamburgerMenu isOpen={showNavDropdown} onToggle={(val: boolean) => (showNavDropdown = val)} />
+	<div class="flex gap-2 lg:hidden">
 		<button
 			onclick={() => (showAccessibilityDropdown = !showAccessibilityDropdown)}
 			class="relative z-50 rounded-lg bg-gray-100 p-2 text-gray-600 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-400 dark:hover:bg-gray-700"
@@ -130,44 +108,31 @@
 	</div>
 
 	<!-- Desktop accessibility -->
-	<div class="hidden flex-shrink-0 items-center gap-4 md:flex">
+	<div class="hidden flex-shrink-0 items-center gap-4 lg:order-last lg:flex">
 		<FontSizePopover mobile={false} />
 		<ReducedMotionToggle mobile={false} />
 		<ModeToggle mobile={false} />
 		<StyleToggle mobile={false} />
 	</div>
 
-	<!-- Nav dropdown (mobile) -->
-	<div
-		id="mobile-menu"
-		class="absolute top-full right-0 left-0 border-t border-gray-200 bg-white shadow-lg transition-all duration-300 ease-in-out md:hidden dark:border-gray-700 dark:bg-gray-900 {showNavDropdown
-			? 'block'
-			: 'hidden'}"
-		role="menu"
+	<nav
+		aria-label="Primary"
+		class="order-last flex w-full flex-wrap justify-evenly lg:order-none lg:w-auto lg:gap-6"
 	>
-		<div class="flex flex-col gap-4 p-4">
-			{#each navLinks as link (link.href)}
-				<!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
-				<button
-					onclick={() => {
-						goto(resolve(link.href as '/'));
-						closeDropdowns();
-					}}
-					class="text-gray-900 hover:text-green-600 dark:text-gray-100 dark:hover:text-green-400 {getLinkClass(
-						link.href
-					)}"
-					aria-current={isActive(link.href, currentPage) ? 'page' : undefined}
-				>
-					{link.label}
-				</button>
-			{/each}
-		</div>
-	</div>
-
+		{#each navLinks as link (link.href)}
+			<a
+				href={resolve(link.href)}
+				class="inline-flex min-h-11 items-center px-1 {getLinkClass(link.href)}"
+				aria-current={isActive(link.href, currentPage) ? 'page' : undefined}
+			>
+				{link.label}
+			</a>
+		{/each}
+	</nav>
 	<!-- Accessibility dropdown (mobile) -->
 	<div
 		id="accessibility-menu"
-		class="absolute top-full right-0 rounded-lg border border-gray-200 bg-white p-4 shadow-lg md:hidden dark:border-gray-700 dark:bg-gray-900 {showAccessibilityDropdown
+		class="absolute top-full right-0 rounded-lg border border-gray-200 bg-white p-4 shadow-lg lg:hidden dark:border-gray-700 dark:bg-gray-900 {showAccessibilityDropdown
 			? 'block'
 			: 'hidden'}"
 		role="menu"

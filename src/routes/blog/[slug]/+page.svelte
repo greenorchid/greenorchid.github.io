@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { schema } from '$lib/schema';
 	import { onMount } from 'svelte';
 	import 'highlight.js/styles/github-dark.css';
 	import { goto } from '$app/navigation';
@@ -75,6 +76,26 @@
 		}
 	}
 </script>
+
+<svelte:head>
+	{#if post}
+		<title>{post.title} | Marc Behan</title>
+		<meta name="description" content={post.excerpt} />
+		<link rel="canonical" href={'https://behan.dev/blog/' + post.slug} />
+		<link rel="alternate" type="text/markdown" href={'/markdown/blog/' + post.slug + '.md'} />
+		<svelte:element this={'script'} type="application/ld+json">
+			{schema({
+				'@type': 'BlogPosting',
+				headline: post.title,
+				url: 'https://behan.dev/blog/' + post.slug,
+				description: post.excerpt,
+				datePublished: post.date,
+				keywords: post.tags,
+				author: { '@type': 'Person', name: 'Marc Behan', url: 'https://behan.dev/' }
+			})}
+		</svelte:element>
+	{/if}
+</svelte:head>
 
 {#if post}
 	<article id="main-content" class="container mx-auto max-w-4xl px-4 py-8">
@@ -154,7 +175,7 @@
 			</header>
 
 			<div
-				class="prose prose-lg max-w-none dark:prose-invert prose-headings:text-gray-900 dark:prose-headings:text-gray-100 prose-p:text-gray-700 dark:prose-p:text-gray-300 prose-a:text-green-600 prose-a:no-underline hover:prose-a:underline dark:prose-a:text-green-400 prose-strong:text-gray-900 dark:prose-strong:text-gray-100 prose-code:rounded prose-code:bg-gray-100 prose-code:px-1.5 prose-code:py-0.5 prose-code:text-green-600 dark:prose-code:bg-gray-800 dark:prose-code:text-green-400 prose-pre:border prose-pre:border-gray-700 prose-pre:bg-gray-900 dark:prose-pre:bg-gray-950"
+				class="prose prose-lg dark:prose-invert prose-headings:text-gray-900 dark:prose-headings:text-gray-100 prose-p:text-gray-700 dark:prose-p:text-gray-300 prose-a:text-green-600 prose-a:no-underline hover:prose-a:underline dark:prose-a:text-green-400 prose-strong:text-gray-900 dark:prose-strong:text-gray-100 prose-code:rounded prose-code:bg-gray-100 prose-code:px-1.5 prose-code:py-0.5 prose-code:text-green-600 dark:prose-code:bg-gray-800 dark:prose-code:text-green-400 prose-pre:border prose-pre:border-gray-700 prose-pre:bg-gray-900 dark:prose-pre:bg-gray-950 max-w-none"
 			>
 				<!-- eslint-disable-next-line svelte/no-at-html-tags -->
 				{@html post.html}

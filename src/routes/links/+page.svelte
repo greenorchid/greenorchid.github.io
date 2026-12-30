@@ -9,6 +9,11 @@
 	);
 </script>
 
+<svelte:head>
+	<title>Links | Marc Behan</title>
+	<link rel="canonical" href="https://behan.dev/links" />
+</svelte:head>
+
 <div id="main-content" class="container mx-auto max-w-6xl px-4 py-8">
 	<h1 class="mb-8 text-4xl font-bold text-gray-900 dark:text-gray-100">Interesting Links</h1>
 	<p class="mb-5">

@@ -27,15 +27,15 @@ export function sitemap() {
 	const links = ['/', '/about', '/links', '/blog', '/recipes']
 		.map((path) => root + path)
 		.concat([...articles, ...recipes].map((p) => p.url));
-	return;
-	'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
+	return (
+		'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
 		links.map((url) => '<url><loc>' + xml(url) + '</loc></url>').join('\n') +
-		'\n</urlset>';
+		'\n</urlset>'
+	);
 }
 export function jsonFeed() {
 	const { articles } = catalogue();
-	return;
-	JSON.stringify(
+	return JSON.stringify(
 		{
 			version: 'https://jsonfeed.org/version/1.1',
 			title,
@@ -56,8 +56,8 @@ export function jsonFeed() {
 }
 export function rss() {
 	const { articles } = catalogue();
-	return;
-	'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>' +
+	return (
+		'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>' +
 		title +
 		'</title><link>' +
 		root +
@@ -78,5 +78,6 @@ export function rss() {
 					'</description></item>'
 			)
 			.join('\n') +
-		'\n</channel></rss>';
+		'\n</channel></rss>'
+	);
 }

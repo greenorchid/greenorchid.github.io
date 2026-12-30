@@ -4,6 +4,7 @@ date: '2026-12-30'
 excerpt: 'A practical experiment in bounded delegation: 45 runs, three different context and tool declarations, one common authorisation policy, and a dependency update that defeated every approach.'
 tags: ['AI', 'Agentic AI', 'Platform Engineering', 'SDLC', 'Governance', 'Software Engineering']
 aiContributions: 'partial'
+blueskyUri: 'at://did:plc:oo4sqwem2prw2yebqexllrx3/app.bsky.feed.post/3n5vqgteny52t'
 ---
 
 # How much should we give an engineering agent? An ALARA experiment

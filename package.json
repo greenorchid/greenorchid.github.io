@@ -20,7 +20,7 @@
 	"devDependencies": {
 		"@eslint/compat": "^2.0.5",
 		"@eslint/js": "^10.0.1",
-		"@playwright/test": "^1.66.0",
+		"@playwright/test": "^1.66.1",
 		"@sveltejs/adapter-auto": "^10.0.0",
 		"@sveltejs/adapter-static": "^4.0.1",
 		"@sveltejs/kit": "^3.5.3",
@@ -35,7 +35,7 @@
 		"eslint": "^10.17.0",
 		"eslint-config-prettier": "^10.2.0",
 		"eslint-plugin-svelte": "^3.17.1",
-		"globals": "^17.15.0",
+		"globals": "^17.15.1",
 		"gray-matter": "^4.0.3",
 		"husky": "^9.1.7",
 		"jsdom": "^31.3.0",
@@ -54,7 +54,7 @@
 		"@bluesky-social/api": "^0.17.3",
 		"@bluesky-social/oauth-client-browser": "^0.3.33",
 		"highlight.js": "^11.13.0",
-		"marked": "^18.4.2",
+		"marked": "^18.4.4",
 		"marked-highlight": "^2.2.4",
 		"mermaid": "^12.3.0",
 		"tippy.js": "^6.3.7"

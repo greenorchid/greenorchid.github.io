@@ -4,6 +4,7 @@ date: '2027-01-02'
 excerpt: 'What happened when I separated the design and implementation agents in my ALARA experiment, gave them different definitions of done, and used Git to retain the evidence of every handover.'
 tags: ['AI', 'Agentic AI', 'Platform Engineering', 'SDLC', 'Governance', 'Software Engineering']
 aiContributions: 'partial'
+blueskyUri: 'at://did:plc:oo4sqwem2prw2yebqexllrx3/app.bsky.feed.post/3n657u2aaa32t'
 ---
 
 # Spec-as-source and the governance of agentic development

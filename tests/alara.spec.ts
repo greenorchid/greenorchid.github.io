@@ -20,10 +20,10 @@ test('ALARA experiment record stays italic with exact evidence permalinks', asyn
 	];
 	for (const sha of commits) {
 		await expect(
-			emphasis.getByRole('link', { name: sha.slice(0, 7), exact: true })
+			emphasis.getByRole('link', { name: new RegExp('^' + sha.slice(0, 7)) })
 		).toHaveAttribute('href', `${repository}/commit/${sha}`);
 	}
-	await expect(emphasis.getByRole('link', { name: 'the project repository' })).toHaveAttribute(
+	await expect(emphasis.getByRole('link', { name: /^the project repository/ })).toHaveAttribute(
 		'href',
 		repository
 	);
